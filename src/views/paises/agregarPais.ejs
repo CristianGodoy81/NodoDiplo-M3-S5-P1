@@ -1,0 +1,107 @@
+<main>
+    <h1>Agregar pais</h1>
+    <form action="/paises/agregar" method="POST" enctype="multipart/form-data">
+
+        <!-- name: {type: String, require: true}, -->
+        <label for="nameCountry" class="nameCountry-obligatorio">Pais (obligatorio)</label>
+        <input type="text" name="nameCountry" id="nameCountry" placeholder="Ej: Argentina" value="<%= formData && formData.nameCountry ? formData.nameCountry : '' %>">
+        <p class="nameCountry-3-90">* Debe tener entre 3 y 90 caracteres</p>
+
+        <!-- capital: {type: [String], default: []}, -->
+        <label for="capital">Capital</label>
+        <input type="text" name="capital" id="capital" placeholder="Ej: Buenos Aires" title="Separar con coma en caso de ser mas de un valor" value="<%= formData && formData.capital ? formData.capital : '' %>">
+        <p class="capital-3-90">* Debe tener entre 3 y 90 caracteres</p>
+
+        <!-- borders: {type: [String], default: []}, -->
+        <label for="borders">Limites</label>
+        <input type="text" name="borders" id="borders" placeholder="Ej: BOL, PAR, URU" title="Separar con coma en caso de ser mas de un valor" value="<%= formData && formData.borders ? formData.borders : '' %>">
+        <p class="borders-3">* Cada limite debe ser 3 letras en mayusculas</p>
+
+        <!-- area: {type: Number}, -->
+        <label for="area">Superficie en kilometros cuadrados</label>
+        <input type="number" step="any" name="area" id="area" placeholder="Ej: 2780400" value="<%= formData && formData.area ? formData.area : '' %>">
+        <p class="area-positivo">* Debe ser un numero positivo</p>
+
+        <!-- maps: {type: String}, -->
+        <label for="maps">Link a Google Maps</label>
+        <input type="text" name="maps" id="maps" placeholder="Ej: https://goo.gl/maps/Z9DXNxhf2o93kvyc6" value="<%= formData && formData.maps ? formData.maps : '' %>">
+
+        <!-- population: {type: Number}, -->
+        <label for="population">Poblacion</label>
+        <input type="number" name="population" id="population" placeholder="Ej: 46735004" value="<%= formData && formData.population ? formData.population : '' %>">
+        <p class="population-positivo">* Debe ser un numero positivo</p>
+
+        <!-- gini: {type: Number}, -->
+        <label for="gini">Indice gini</label>
+        <input type="number" name="gini" id="gini" placeholder="Ej: 42.9" value="<%= formData && formData.gini ? formData.gini : '' %>">
+        <p class="gini-0-100">* Debe ser un numero entre 0 y 100</p>
+
+        <!-- timezones: {type: [String], default: []}, -->
+        <label for="timezones">Zona horaria</label>
+        <input type="text" name="timezones" id="timezones" placeholder="Ej: UTC-03:00" title="Separar con coma en caso de ser mas de un valor" value="<%= formData && formData.timezones ? formData.timezones : '' %>">
+
+        <!-- flags: {type: String}, -->
+        <label for="flags">Imagen de la bandera</label>
+        <input type="file" accept="image/*" name="flags" id="flags" placeholder="" value="<%= formData && formData.flags ? formData.flags : '' %>">
+
+        <!-- creator: {type: String, require: true}, -->
+        <label for="creator" class="creator-obligatorio">¿Quien esta agregando este pais? (obligatorio)</label>
+        <input type="text" name="creator" id="creator" placeholder="Ej: Cristian Godoy" value="<%= formData && formData.creator ? formData.creator : '' %>">
+
+        <!-- createdAt: {type: Date, default: Date.now}, -->
+        <!-- coleccion: {type: String, default: 'paises', inmutable: true} -->
+
+        <button type="submit">Enviar</button>
+
+        <% if(errors){ %>
+            <% errors.forEach(error=>{ %>
+
+                <% if(error.path === 'nameCountry'){ %>
+                    <% if (error.msg === 'Campo obligatorio') { %>
+                        <style>.nameCountry-obligatorio{color:#ff6b6b}</style>
+                    <% } %>
+                    <% if (error.msg === 'Debe tener entre 3 y 90 caracteres') { %>
+                        <style>.nameCountry-3-90{color:#ff6b6b}</style>
+                    <% } %>
+                <% } %>
+
+                <% if(error.path === 'capital'){ %>
+                    <% if (error.msg === 'Debe tener entre 3 y 90 caracteres') { %>
+                        <style>.capital-3-90{color:#ff6b6b}</style>
+                    <% } %>
+                <% } %>
+
+                <% if(error.path === 'borders'){ %>
+                    <% if (error.msg === 'Cada limite debe ser 3 letras en mayusculas') { %>
+                        <style>.borders-3{color:#ff6b6b}</style>
+                    <% } %>
+                <% } %>
+
+                <% if(error.path === 'area'){ %>
+                    <% if (error.msg === 'Debe ser un numero positivo') { %>
+                        <style>.area-positivo{color:#ff6b6b}</style>
+                    <% } %>
+                <% } %>
+
+                <% if(error.path === 'population'){ %>
+                    <% if (error.msg === 'Debe ser un numero positivo') { %>
+                        <style>.population-positivo{color:#ff6b6b}</style>
+                    <% } %>
+                <% } %>
+
+                <% if(error.path === 'gini'){ %>
+                    <% if (error.msg === 'Debe ser un numero entre 0 y 100') { %>
+                        <style>.gini-0-100{color:#ff6b6b}</style>
+                    <% } %>
+                <% } %>
+
+                <% if(error.path === 'creator'){ %>
+                    <% if (error.msg === 'Campo obligatorio') { %>
+                        <style>.creator-obligatorio{color:#ff6b6b}</style>
+                    <% } %>
+                <% } %>
+
+            <% }) %>
+        <% } %>
+    </form>
+</main>

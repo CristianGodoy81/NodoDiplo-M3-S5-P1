@@ -1,0 +1,8 @@
+body {
+    background-color: #ffbc01;
+}
+
+main > img {
+    width: auto;
+    height: calc(100vh - 7rem);
+}

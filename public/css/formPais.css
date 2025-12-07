@@ -1,0 +1,156 @@
+/* By copilot */
+
+:root {
+    --color-bg-main: #222f3e;
+    --color-bg-card: #393e46;
+    --color-text: #f1f1f1;
+    --color-title: #00adb5;
+    --color-border: #00adb5;
+    --color-validation-neutral: #b5b5b5;
+    --color-validation-success: #4cd137;
+    --color-validation-error: #ff6b6b;
+    --color-btn-add: #00b894;
+    --color-btn-add-hover: #009f7f;
+    --color-btn-text: #222f3e;
+    --color-btn-edit: #00adb5;
+    --color-btn-edit-hover: #008a90;
+    --color-btn-delete: #ff4d4d;
+    --color-btn-delete-hover: #cc3c3c;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+body {
+    background: var(--color-bg-main);
+    color: var(--color-text);
+}
+
+main h1 {
+    font-size: 3rem;
+    margin: 2rem;
+    color: var(--color-title);
+    border-bottom: 2px solid var(--color-border);
+    text-shadow: var(--shadow);
+}
+
+main form {
+    background: var(--color-bg-card);
+    border: 2px solid var(--color-border);
+    border-radius: 1.2rem;
+    box-shadow: var(--shadow);
+    min-width: 50vw;
+    margin: 1rem;
+    padding: 0rem 2.2rem 1.5rem 2.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+main form label {
+    color: var(--color-title);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-top: 1.5rem;
+}
+
+main form p {
+    color: #636e72;
+    margin-bottom: -0.5rem;
+}
+
+main form input[type="file"]::file-selector-button {
+    padding: 0.6rem 0.8rem;
+    margin-right: 1rem;
+    border: 1.5px solid #636e72;
+    border-radius: 0.5rem;
+    background: var(--color-bg-card);
+    color: var(--color-text);
+    font-size: 1rem;
+    transition: border 0.15s, box-shadow 0.15s;
+}
+
+main form input[type="file"],
+main form input[type="text"],
+main form input[type="number"] {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1.5px solid #636e72;
+    border-radius: 0.5rem;
+    background: #232931;
+    color: var(--color-text);
+    font-size: 1rem;
+    transition: border 0.15s, box-shadow 0.15s;
+}
+
+main form input[type="file"]:focus,
+main form input[type="text"]:focus,
+main form input[type="number"]:focus {
+    border-color: var(--color-title);
+    outline: none;
+    box-shadow: 0 2px 8px #00adb533;
+}
+
+main form button[type="submit"] {
+    background: var(--color-btn-add);
+    color: var(--color-btn-text);
+    font-size: 1.15rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 0.7rem;
+    padding: 0.8rem 0;
+    margin-top: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #0002;
+    transition: background 0.15s, box-shadow 0.15s, transform 0.12s;
+}
+
+main form button[type="submit"]:hover {
+    background: #00e6a8;
+    box-shadow: 0 6px 24px #0004;
+    transform: scale(1.04);
+}
+
+/* FORMULARIO EDITAR */
+
+main form div.imgContainer {
+    width: 30%;
+    position: relative;
+    min-height: 3rem;
+}
+
+main form div.imgContainer img {
+    width: 100%;
+}
+
+main form div.imgContainer a {
+    width: 25%;
+    height: auto;
+    position: absolute;
+    top: 2%;
+    right: 2%;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+}
+
+main form div.imgContainer a:hover {
+    cursor: pointer;
+}
+
+main form div.imgContainer a img {
+    position: relative;
+    width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    main form {
+        max-width: 98vw;
+        padding: 1rem 0.5rem 1rem 0.5rem;
+    }
+
+    main h1 {
+        font-size: 1.3rem;
+    }
+}

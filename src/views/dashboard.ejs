@@ -1,0 +1,49 @@
+<main>
+    <h1>Dashboard</h1>
+    <div class="cards">
+
+        <div class="card1">
+            <h2>Lista de paises</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th colspan="5">Paises de America con idioma español</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% paises.forEach((pais)=>{ %>
+                        <tr>
+                            <td><img src="<%= pais.flags %>" alt="Bandera de <%= pais.name %>" width="70px" height="40px"></td>
+                            <td><%= pais.nameCountry %></td>
+                            <td>
+                                <a href="/paises/obtener/<%= pais.id %>">
+                                    <button class="detalle">Detalle</button>
+                                </a>
+                            </td>
+                            <td>
+                                <a href="/paises/editar/<%= pais.id %>">
+                                    <button class="editar">
+                                        <img src="/icons/editar_01.png" alt="editar">
+                                    </button>
+                                </a>
+                            </td>
+                            <td>
+                                <form action="/paises/eliminar?_method=DELETE" method="POST">
+                                    <input type="hidden" name="pais_id" value="<%= pais.id %>">
+                                    <button onclick="return confirm('¿Eliminar?')" class="eliminar">
+                                        <img src="/icons/eliminar_01.png" alt="eliminar">
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card2">
+            <h2>Metricas</h2>
+        </div>
+
+    </div>
+</main>

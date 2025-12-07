@@ -1,0 +1,43 @@
+<main>
+    <article class="cards">
+        <div class="card1">
+            <h1><%= pais.nameCountry %></h1>
+            <img src="<%= pais.flags %>" alt="bandera de <%= pais.nameCountry %>">
+            <section class="botonera">
+                <a href="/paises/editar/<%= pais.id %>"><button class="editar">Editar</button></a>
+                <form action="/paises/eliminar?_method=DELETE" method="POST">
+                    <input type="hidden" name="pais_id" value="<%= pais.id %>">
+                    <button onclick="return confirm('¿Eliminar?')" class="eliminar">Eliminar</button>
+                </form>
+            </section>
+            <p>By <%= pais.creator %></p>
+        </div>
+        <div class="card2">
+            <p>Capital:
+                <% pais.capital.forEach(capital=>{ %>
+                    <ul>
+                        <li><%= capital %></li>
+                    </ul>
+                <% }) %>
+            </p>
+            <p>Limites:
+                <% pais.borders.forEach(limite=>{ %>
+                    <ul>
+                        <li><%= limite %></li>
+                    </ul>
+                <% }) %>
+            </p>
+            <p>Superficie: <%= pais.area %></p>
+            <p>Mapa: <a href="<%= pais.maps %>" target="_blank">Google Maps</a></p>
+            <p>Poblacion: <%= pais.population %></p>
+            <p>Indice gini: <%= pais.gini %></p>
+            <p>Usos horarios:
+                <% pais.timezones.forEach(usoHorario=>{ %>
+                    <ul>
+                        <li><%= usoHorario %></li>
+                    </ul>
+                <% }); %>
+            </p>
+        </div>
+    </article>
+</main>

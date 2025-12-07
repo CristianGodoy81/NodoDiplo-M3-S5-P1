@@ -1,0 +1,29 @@
+{
+  "name": "nododiplo-m3-s5-p1",
+  "version": "1.0.0",
+  "description": "Objetivo del Trabajo practico final:",
+  "main": "app.mjs",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "clear && node src/app.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CristianGodoy81/NodoDiplo-M3-S5-P1.git"
+  },
+  "author": "Cristian Godoy",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/CristianGodoy81/NodoDiplo-M3-S5-P1/issues"
+  },
+  "homepage": "https://github.com/CristianGodoy81/NodoDiplo-M3-S5-P1#readme",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "express-ejs-layouts": "^2.5.1",
+    "express-validator": "^7.3.1",
+    "method-override": "^3.0.0",
+    "mongoose": "^9.0.0",
+    "multer": "^2.0.2"
+  }
+}

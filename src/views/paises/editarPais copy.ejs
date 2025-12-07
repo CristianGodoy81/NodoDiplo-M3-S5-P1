@@ -1,0 +1,57 @@
+<main>
+    <h1>Editar pais</h1>
+    <form action="/paises/editar?_method=PUT" method="POST" enctype="multipart/form-data">
+
+        <!-- name: {type: String, require: true}, -->
+        <label for="nameCountry">Nombre del pais</label>
+        <input type="text" name="nameCountry" id="nameCountry" placeholder="Ej: Argentina" value="<%= pais.nameCountry %>">
+
+        <!-- capital: {type: [String], default: []}, -->
+        <label for="capital">Capitales separadas por coma</label>
+        <input type="text" name="capital" id="capital" placeholder="Ej: Buenos Aires" value="<%= pais.capital %>">
+
+        <!-- borders: {type: [String], default: []}, -->
+        <label for="borders">Limites separados por coma</label>
+        <input type="text" name="borders" id="borders" placeholder="Ej: BOL, PAR, URU" value="<%= pais.borders %>">
+
+        <!-- area: {type: Number}, -->
+        <label for="area">Superficie en kilometros cuadrados</label>
+        <input type="number" name="area" id="area" placeholder="Ej: 2780400" value="<%= pais.area %>">
+
+        <!-- maps: {type: String, default: 'https://www.google.com/maps/'}, -->
+        <label for="maps">Link a Google Maps</label>
+        <input type="text" name="maps" id="maps" placeholder="Ej: https://goo.gl/maps/Z9DXNxhf2o93kvyc6" value="<%= pais.maps %>">
+
+        <!-- population: {type: Number}, -->
+        <label for="population">Poblacion</label>
+        <input type="number" name="population" id="population" placeholder="Ej: 46735004" value="<%= pais.population %>">
+
+        <!-- gini: {type: Number}, -->
+        <label for="gini">Indice gini</label>
+        <input type="number" name="gini" id="gini" placeholder="Ej: 42.9" value="<%= pais.gini %>">
+
+        <!-- timezones: {type: [String], default: []}, -->
+        <label for="timezones">Zona horaria</label>
+        <input type="text" name="timezones" id="timezones" placeholder="Ej: UTC-03:00" value="<%= pais.timezones %>">
+
+        <!-- flags: {type: String}, -->
+        <label for="flags">Imagen de la bandera</label>
+        <input type="file" accept="image/*" name="flags" id="flags" placeholder="" value="<%= pais.flags %>">
+
+        <div class="imgContainer">
+            <img src="<%= pais.flags %>" alt="Bandera">
+            <a href=""><img src="/icons/eliminar_01.png" alt="Eliminar"></a>
+        </div>
+
+        <!-- creator: {type: String, require: true}, -->
+        <label for="creator">¿Quien agrego este pais?</label>
+        <input type="text" name="creator" id="creator" placeholder="Ej: Cristian Godoy" value="<%= pais.creator %>">
+
+        <!-- createdAt: {type: Date, default: Date.now}, -->
+        <!-- coleccion: {type: String, default: 'paises', inmutable: true} -->
+
+        <input type="hidden" name="pais_id" value="<%= pais.id %>">
+
+        <button type="submit">Enviar</button>
+    </form>
+</main>
