@@ -6,7 +6,19 @@ import {
     actualizarPais,
     eliminarPais
 } from '../services/paisesService.mjs';
+import {
+    fnPaisMinPopulation,
+    fnPaisMaxPopulation,
+    fnPaisMinArea,
+    fnPaisMaxArea,
+    fnPaisMinGini,
+    fnPaisMaxGini,
+    fnSumaPopulation,
+    fnSumaArea,
+    fnPromedioGini
+} from '../services/fnMetricas.mjs';
 
+// ### AGREGAR DESDE API ### //
 export async function agregarDesdeApiController(req, res){
 
     try{
@@ -22,8 +34,9 @@ export async function agregarDesdeApiController(req, res){
         });
     }
 
-} // Agregar paises desde Api - checked
+} // ### FIN AGREGAR DESDE API ### //
 
+// ### AGREGAR PAIS ### //
 export async function agregarController(req, res){
 
     if(req.method === 'GET'){
@@ -42,13 +55,15 @@ export async function agregarController(req, res){
             data.capital = data.capital.split(',').map(elemento=>elemento.trim()).filter(Boolean);
             data.borders = data.borders.split(',').map(e=>e.trim()).filter(Boolean);
             data.timezones = data.timezones.split(',').map(e=>e.trim()).filter(Boolean);
+            /* 
             if(req.file){
-                data.flags = req.file.path;
-                // Punto de partida: "public\\uploads\\1764872047139-ejemplo.png"
-                data.flags = data.flags.replace('public', ''); // .replace(patron, reemplazo)
-                data.flags = data.flags.replace(/\\/g, '/'); // Con expresion regular
-                // Objetivo: "/uploads/1764872047139-ejemplo.png"
+            data.flags = req.file.path;
+            // Punto de partida: "public\\uploads\\1764872047139-ejemplo.png"
+            data.flags = data.flags.replace('public', ''); // .replace(patron, reemplazo)
+            data.flags = data.flags.replace(/\\/g, '/'); // Con expresion regular
+            // Objetivo: "/uploads/1764872047139-ejemplo.png"
             }
+            */
             await agregarPais(data);
             return res.redirect('/paises/dashboard');
 
@@ -66,8 +81,9 @@ export async function agregarController(req, res){
         mainCss: '/css/error405.css'
     });
 
-} // Agregar paises desde formulario - checked
+} // ### FIN AGREGAR PAIS ### //
 
+// ### DASHBOARD (obtener todos) ### //
 export async function dasboardController(req, res){
 
     try{
@@ -75,7 +91,16 @@ export async function dasboardController(req, res){
         return res.status(200).render('dashboard', {
             title: 'Dashboard',
             mainCss: '/css/dashboard.css',
-            paises: paises
+            paises: paises,
+            paisMinPopulation: fnPaisMinPopulation(paises),
+            paisMaxPopulation: fnPaisMaxPopulation(paises),
+            paisMinArea: fnPaisMinArea(paises),
+            paisMaxArea: fnPaisMaxArea(paises),
+            paisMinGini: fnPaisMinGini(paises),
+            paisMaxGini: fnPaisMaxGini(paises),
+            sumaPopulation: fnSumaPopulation(paises),
+            sumaArea: fnSumaArea(paises),
+            promedioGini: fnPromedioGini(paises)
         });
 
     }catch(error){
@@ -86,8 +111,9 @@ export async function dasboardController(req, res){
         });
     }
 
-} // Dasboard - checked
+} // ### FIN DASHBOARD (obtener todos) ### //
 
+// ### OBTENER POR ID ### //
 export async function obtenerPorIdController(req, res){
 
     try{
@@ -113,8 +139,9 @@ export async function obtenerPorIdController(req, res){
         });
     }
 
-} // Obtener un pais - checked
+} // ### FIN OBTENER POR ID ### //
 
+// ### EDITAR PAIS ### //
 export async function editarController(req, res){
 
     if(req.method === 'GET'){
@@ -145,6 +172,7 @@ export async function editarController(req, res){
             data.capital = data.capital.split(',').map(elemento=>elemento.trim()).filter(Boolean);
             data.borders = data.borders.split(',').map(e=>e.trim()).filter(Boolean);
             data.timezones = data.timezones.split(',').map(e=>e.trim()).filter(Boolean);
+            /*
             if(req.file){
                 data.flags = req.file.path;
                 // Punto de partida: "public\\uploads\\1764872047139-gitHub.png"
@@ -152,6 +180,7 @@ export async function editarController(req, res){
                 data.flags = data.flags.replace(/\\/g, '/'); // Con expresion regular
                 // Objetivo: "/uploads/1764872047139-gitHub.png"
             }
+            */
             await actualizarPais(id, data);
             return res.redirect('/paises/dashboard');
 
@@ -169,8 +198,9 @@ export async function editarController(req, res){
         mainCss: '/css/error405.css'
     });
 
-} // Editar un pais - checked
+} // ### FIN EDITAR PAIS ### //
 
+// ### ELIMINAR PAIS ### //
 export async function eliminarController(req, res){
 
     try{
@@ -186,4 +216,4 @@ export async function eliminarController(req, res){
         });
     }
 
-} // Elimina un pais - checked
+} // ### FIN ELIMINAR PAIS ### //

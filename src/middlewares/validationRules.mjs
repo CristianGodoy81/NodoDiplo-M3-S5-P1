@@ -7,7 +7,8 @@ export const validationRules = ()=>[
 
         body('nameCountry')
             .notEmpty().withMessage('Campo obligatorio')
-            .isLength({min:3,max:90}).withMessage('Debe tener entre 3 y 90 caracteres'),
+            .isLength({min:3,max:90}).withMessage('Debe tener entre 3 y 90 caracteres')
+            .trim(),
         
         body('capital')
             .custom((valueString)=>{
@@ -62,9 +63,9 @@ export const validationRules = ()=>[
         
         body('timezones'),
         
-        body('flags'),
+        body('flags').trim(),
         
         body('creator')
-            .notEmpty().withMessage('Campo obligatorio')
+            .notEmpty().withMessage('Campo obligatorio').trim()
 
 ]

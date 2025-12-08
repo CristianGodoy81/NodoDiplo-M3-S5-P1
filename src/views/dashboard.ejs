@@ -1,4 +1,5 @@
 <main>
+
     <h1>Dashboard</h1>
     <div class="cards">
 
@@ -7,27 +8,22 @@
             <table>
                 <thead>
                     <tr>
-                        <th colspan="5">Paises de America con idioma español</th>
+                        <th colspan="2">Paises con idioma español</th>
                     </tr>
                 </thead>
                 <tbody>
                     <% paises.forEach((pais)=>{ %>
                         <tr>
-                            <td><img src="<%= pais.flags %>" alt="Bandera de <%= pais.name %>" width="70px" height="40px"></td>
-                            <td><%= pais.nameCountry %></td>
+                            <td><img class="imgFlags" src="<%= pais.flags ? pais.flags : '/icons/banderaDefault.png' %>" alt="Bandera"><%= pais.nameCountry %></td>
                             <td>
                                 <a href="/paises/obtener/<%= pais.id %>">
                                     <button class="detalle">Detalle</button>
                                 </a>
-                            </td>
-                            <td>
                                 <a href="/paises/editar/<%= pais.id %>">
                                     <button class="editar">
                                         <img src="/icons/editar_01.png" alt="editar">
                                     </button>
                                 </a>
-                            </td>
-                            <td>
                                 <form action="/paises/eliminar?_method=DELETE" method="POST">
                                     <input type="hidden" name="pais_id" value="<%= pais.id %>">
                                     <button onclick="return confirm('¿Eliminar?')" class="eliminar">
@@ -43,7 +39,19 @@
 
         <div class="card2">
             <h2>Metricas</h2>
+            <h3>De paises con idioma español</h3>
+            <p>Cantidad de paises:<span><%= paises.length %></span></p>
+            <p>Pais de menor poblacion: <a href="/paises/obtener/<%= paisMinPopulation.id %>"><%= paisMinPopulation.nameCountry %></a></p>
+            <p>Pais de mayor poblacion: <a href="/paises/obtener/<%= paisMaxPopulation.id %>"><%= paisMaxPopulation.nameCountry %></a></p>
+            <p>Pais de menor superficie: <a href="/paises/obtener/<%= paisMinArea.id %>"><%= paisMinArea.nameCountry %></a></p>
+            <p>Pais de mayor superficie: <a href="/paises/obtener/<%= paisMaxArea.id %>"><%= paisMaxArea.nameCountry %></a></p>
+            <p>Pais de menor indice gini: <a href="/paises/obtener/<%= paisMinGini.id %>"><%= paisMinGini.nameCountry %></a></p>
+            <p>Pais de mayor indice gini: <a href="/paises/obtener/<%= paisMaxGini.id %>"><%= paisMaxGini.nameCountry %></a></p>
+            <p>Poblacion total: <span><%= sumaPopulation %> hab.</span></p>
+            <p>Superficie total: <span><%= sumaArea %> km2</span></p>
+            <p>Promedio Gini: <span><%= promedioGini %></span></p>
         </div>
 
     </div>
+
 </main>

@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 export default async function connectDB(){
 
     try {
-        await mongoose.connect('mongodb+srv://Grupo-06:grupo06@cursadanodejs.ls9ii.mongodb.net/Node-js');
+        await mongoose.connect(process.env.CONEXION_DB);
         console.log("Conexion exitosa a MongoDB");
         
     } catch(error) {

@@ -31,23 +31,29 @@ main h1 {
     text-shadow: var(--shadow);
 }
 
+/* By ChatGPT modificado por mi */
+
+/* CARDS */
+
 main h2 {
     color: var(--color-title);
 }
 
-/* By ChatGPT */
-
-/* CONTENEDOR GENERAL DE LAS TARJETAS */
 main .cards {
     display: grid;
     grid-template-columns: 1fr 1fr;  /* Dos columnas en pantallas anchas */
     gap: 2rem;
     padding: 2rem;
+    color: var(--color-text);
 }
 
-/* ESTILO GENERAL DE CADA CARD */
-main .cards .card1,
-main .cards .card2 {
+main .imgFlags {
+    width: 3.5rem;
+    height: 2rem;
+}
+
+main .card1,
+main .card2 {
     background: var(--color-bg-card);
     border: 2px solid var(--color-border);
     border-radius: 1.2rem;
@@ -55,32 +61,49 @@ main .cards .card2 {
     padding: 1.5rem;
 }
 
-/* TABLA */
-main .cards .card1 table {
+main .card1 a,
+main .card2 a {
+    text-decoration: none;
+    color: var(--color-text);
+}
+
+/* CARD1 */
+
+main .card1 table {
     width: 100%;
     border-collapse: collapse;
 }
 
-main .cards .card1 th {
-    padding: 1rem;
+main .card1 th {
+    padding: 1.5rem 0;
     font-size: 1.2rem;
     color: var(--color-title);
-    border-bottom: 2px solid var(--color-border);
-    text-align: center;
+    text-align: left;
 }
 
-main .cards .card1 td {
+main .card1 tr {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--color-border);
+}
+
+main .card1 td {
     padding: 0.8rem 0.5rem;
-    border-bottom: 2px solid var(--color-border);
     color: var(--color-text);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
 }
 
-main .cards .card1 a {
-    text-decoration: none;
+main .card1 td a,
+main .card1 td form {
+    height: 2rem;
 }
 
-/* Detalle */
-main .cards button.detalle {
+main button.detalle {
     padding: 0.4rem 0.6rem;
     border: none;
     border-radius: 0.5rem;
@@ -90,37 +113,49 @@ main .cards button.detalle {
     gap: 4px;
     background: var(--color-btn-edit);
     color: var(--color-bg-main);
+    height: 2rem;
 }
-main .cards button.detalle:hover {
+main button.detalle:hover {
     background: var(--color-btn-edit-hover);
 }
 
-/* Editar */
-main .cards button.editar {
+main button.editar,
+main button.eliminar {
     background: none;
     border: none;
+    width: 2rem;
+    height: 2rem;
 }
-main .cards button.editar:hover {
+main button.editar:hover,
+main button.eliminar:hover {
     cursor: pointer;
 }
 
-/* Eliminar */
-main .cards button.eliminar {
-    background: none;
-    border: none;
-}
-main .cards button.eliminar:hover {
-    cursor: pointer;
-}
-
-/* IMÁGENES DENTRO DE BOTONES */
-main .cards button img {
-    width: auto;
+main button img {
+    width: 2rem;
     height: 2rem;
 }
 
+/* CARD2 */
+
+main .card2 h3 {
+    font-size: 1.2rem;
+    color: var(--color-title);
+    border-bottom: 2px solid var(--color-border);
+    padding: 1.5rem 0;
+    text-align: left;
+}
+
+main .card2 p {
+    border-bottom: 2px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem 0.5rem;
+}
+
 /* RESPONSIVE: una columna en pantallas angostas */
-@media (max-width: 900px) {
+@media (max-width: 768px) {
+    
     main .cards {
         grid-template-columns: 1fr;  /* una sola columna */
     }
