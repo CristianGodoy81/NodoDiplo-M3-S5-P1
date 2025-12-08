@@ -12,3 +12,10 @@ body {
     min-height: 100vh;
     font-family: 'Segoe UI', Arial, sans-serif;
 }
+
+@media (max-width: 768px) {
+
+    main {
+        width: 100%;
+    }
+}

@@ -112,45 +112,19 @@ main form button[type="submit"]:hover {
 /* FORMULARIO EDITAR */
 
 main form div.imgContainer {
-    width: 30%;
-    position: relative;
-    min-height: 3rem;
+    width: 100%;
+    height: 10rem;
+    text-align: center;
 }
 
 main form div.imgContainer img {
-    width: 100%;
-}
-
-main form div.imgContainer a {
-    width: 25%;
-    height: auto;
-    position: absolute;
-    top: 2%;
-    right: 2%;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: black;
-}
-
-main form div.imgContainer a:hover {
-    cursor: pointer;
-}
-
-main form div.imgContainer a img {
-    position: relative;
-    width: 100%;
+    height: 100%;
 }
 
 /* Responsive */
-@media (max-width: 600px) {
-    main form {
-        max-width: 98vw;
-        padding: 1rem 0.5rem 1rem 0.5rem;
-    }
-
-    main h1 {
-        font-size: 1.3rem;
+@media (max-width: 768px) {
+    
+    main {
+        width: 95%;
     }
 }

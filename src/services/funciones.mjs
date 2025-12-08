@@ -33,8 +33,9 @@ export async function fnEntregarPaisesSaneados(){
 
         let valor;
         if (pais.gini){
-            const clave = Object.keys(pais.gini); // Array de claves en formato string
-            valor = pais.gini[clave[0]]; // Valor de la primer clave del objeto
+            const claves = Object.keys(pais.gini); // Array de claves en formato string
+            claves.sort((a,b)=>{b-a}); // Ordena de mayor a menor
+            valor = pais.gini[claves[0]]; // Valor de la clave mas actual (en años)
         }
 
         return {

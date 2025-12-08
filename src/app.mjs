@@ -5,6 +5,9 @@ import expressLayouts from 'express-ejs-layouts';
 import methodOverride from 'method-override';
 import connectDB from './config/dbConfig.mjs';
 import paisesRoutes from './routes/paisesRoutes.mjs';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 const app = express(); // Instancia de express
 const PORT = process.env.PORT || 3000; // Puerto
