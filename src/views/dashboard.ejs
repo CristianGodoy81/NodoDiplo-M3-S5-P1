@@ -41,12 +41,12 @@
             <h2>Metricas</h2>
             <h3>De paises con idioma español</h3>
             <p>Cantidad de paises:<span><%= paises.length %></span></p>
-            <p>Pais de menor poblacion: <a href="/paises/obtener/<%= paisMinPopulation.id %>"><%= paisMinPopulation.nameCountry %></a></p>
-            <p>Pais de mayor poblacion: <a href="/paises/obtener/<%= paisMaxPopulation.id %>"><%= paisMaxPopulation.nameCountry %></a></p>
-            <p>Pais de menor superficie: <a href="/paises/obtener/<%= paisMinArea.id %>"><%= paisMinArea.nameCountry %></a></p>
-            <p>Pais de mayor superficie: <a href="/paises/obtener/<%= paisMaxArea.id %>"><%= paisMaxArea.nameCountry %></a></p>
-            <p>Pais de menor indice gini: <a href="/paises/obtener/<%= paisMinGini.id %>"><%= paisMinGini.nameCountry %></a></p>
-            <p>Pais de mayor indice gini: <a href="/paises/obtener/<%= paisMaxGini.id %>"><%= paisMaxGini.nameCountry %></a></p>
+            <p>Pais de menor poblacion: <a href="/paises/obtener/<%= paisMinPopulation?.id ?? '' %>"><%= paisMinPopulation?.nameCountry ?? '' %></a></p>
+            <p>Pais de mayor poblacion: <a href="/paises/obtener/<%= paisMaxPopulation?.id ?? '' %>"><%= paisMaxPopulation?.nameCountry ?? '' %></a></p>
+            <p>Pais de menor superficie: <a href="/paises/obtener/<%= paisMinArea?.id ?? '' %>"><%= paisMinArea?.nameCountry ?? '' %></a></p>
+            <p>Pais de mayor superficie: <a href="/paises/obtener/<%= paisMaxArea?.id ?? '' %>"><%= paisMaxArea?.nameCountry ?? '' %></a></p>
+            <p>Pais de menor indice gini: <a href="/paises/obtener/<%= paisMinGini?.id ?? '' %>"><%= paisMinGini?.nameCountry ?? '' %></a></p>
+            <p>Pais de mayor indice gini: <a href="/paises/obtener/<%= paisMaxGini?.id ?? '' %>"><%= paisMaxGini?.nameCountry ?? '' %></a></p>
             <p>Poblacion total: <span><%= sumaPopulation %> hab.</span></p>
             <p>Superficie total: <span><%= sumaArea %> km2</span></p>
             <p>Promedio Gini: <span><%= promedioGini %></span></p>
